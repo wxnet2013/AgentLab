@@ -1,0 +1,109 @@
+# LlamaIndex 数据加载指南
+
+## 概述
+
+LlamaIndex 支持从多种数据源加载数据，包括：
+
+1. **本地文件**：TXT、PDF、Markdown、JSON、CSV 等
+2. **网页**：静态网页、动态渲染页面
+3. **数据库**：SQLite、PostgreSQL、MySQL 等
+4. **API**：REST API、GraphQL
+
+## 数据加载器（Readers）
+
+### SimpleDirectoryReader
+
+最常用的数据加载器，可以从目录中加载多种格式的文件。
+
+```python
+from llama_index.core import SimpleDirectoryReader
+
+documents = SimpleDirectoryReader("./data").load_data()
+```
+
+### PDFReader
+
+专门用于加载 PDF 文件。
+
+```python
+from llama_index.readers.file import PDFReader
+
+reader = PDFReader()
+documents = reader.load_data(file_path="document.pdf")
+```
+
+### WebPageReader
+
+从网页抓取内容。
+
+```python
+from llama_index.readers.web import SimpleWebPageReader
+
+reader = SimpleWebPageReader()
+documents = reader.load_data(urls=["https://example.com"])
+```
+
+## 文档切分
+
+文档加载后，通常需要切分成更小的块（Node）以便于检索。
+
+### 关键参数
+
+- **chunk_size**: 每个块的最大字符数（推荐 256-1024）
+- **chunk_overlap**: 相邻块的重叠字符数（推荐 chunk_size 的 10-20%）
+
+### 切分器类型
+
+1. **SentenceSplitter**：按句子边界切分（推荐）
+2. **TokenTextSplitter**：按 token 数量切分
+3. **SemanticSplitter**：按语义边界切分（需要 Embedding）
+
+## 元数据
+
+每个 Document 和 Node 都可以携带元数据。
+
+### 常用元数据
+
+- **file_name**: 文件名
+- **source**: 数据来源
+- **created_at**: 创建时间
+- **category**: 分类标签
+
+### 元数据过滤
+
+可以在检索时根据元数据进行过滤：
+
+```python
+from llama_index.core.vector_stores import MetadataFilters, FilterCondition
+
+filters = MetadataFilters(
+    filters=[
+        {"key": "source", "value": "pdf", "operator": "=="}
+    ]
+)
+
+retriever = index.as_retriever(filters=filters)
+```
+
+## 索引持久化
+
+索引可以保存到本地，避免每次重新构建。
+
+```python
+# 保存索引
+index.storage_context.persist(persist_dir="./storage")
+
+# 加载索引
+from llama_index.core import StorageContext, load_index_from_storage
+
+storage_context = StorageContext.from_defaults(persist_dir="./storage")
+index = load_index_from_storage(storage_context)
+```
+
+## 最佳实践
+
+1. **选择合适的切分大小**：根据文档类型和查询需求调整
+2. **丰富元数据**：添加来源、时间、分类等信息
+3. **持久化索引**：避免重复计算向量
+4. **增量更新**：只更新变化的文档
+

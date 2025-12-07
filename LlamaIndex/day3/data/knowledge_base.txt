@@ -1,0 +1,59 @@
+# LlamaIndex 核心概念详解
+
+## 1. Document 和 Node
+
+Document 是 LlamaIndex 中的基本数据结构，代表一个完整的文档。每个 Document 包含文本内容和元数据。
+
+Node 是 Document 切分后的更小单元。在 RAG 系统中，检索的基本单位是 Node 而不是 Document。这样可以更精确地匹配用户查询。
+
+Node 之间可以建立关系，如父子关系、前后关系等，这对于保持上下文连贯性很重要。
+
+## 2. Index 索引类型
+
+LlamaIndex 提供多种索引类型：
+
+- VectorStoreIndex：最常用的索引类型，基于向量相似度检索
+- SummaryIndex：为每个文档生成摘要，适合总结类查询
+- TreeIndex：构建树形结构，适合层次化的知识组织
+- KeywordTableIndex：基于关键词的索引，适合精确匹配
+
+选择索引类型时要考虑查询模式和数据特点。
+
+## 3. Retriever 检索器
+
+Retriever 负责从索引中检索相关内容。常用的检索器包括：
+
+- VectorIndexRetriever：基于向量相似度的检索
+- BM25Retriever：基于关键词的 BM25 算法
+- QueryFusionRetriever：融合多种检索策略
+
+检索器的 similarity_top_k 参数控制返回结果数量，通常设置为 3-10。
+
+## 4. Response Synthesis 响应合成
+
+响应合成是将检索到的内容整合生成最终回答的过程。LlamaIndex 提供多种响应模式：
+
+- refine：逐个处理检索结果，不断完善答案
+- compact：将所有内容压缩后一次性处理
+- tree_summarize：构建树形摘要，适合长文档
+- simple_summarize：简单拼接后总结
+
+不同模式各有优缺点，需要根据场景选择。
+
+## 5. Query Engine 和 Chat Engine
+
+Query Engine 用于单轮问答，每次查询独立处理。
+
+Chat Engine 用于多轮对话，保持对话历史和上下文。它可以记住之前的对话内容，理解代词指代等。
+
+两者的核心区别在于是否维护对话状态。
+
+## 6. 优化策略
+
+RAG 系统优化可以从多个角度进行：
+
+1. 数据层面：优化文档切分策略，添加有效元数据
+2. 检索层面：混合检索、重排序、查询转换
+3. 生成层面：选择合适的响应模式，优化提示词
+4. 评估层面：建立评估体系，持续监控效果
+

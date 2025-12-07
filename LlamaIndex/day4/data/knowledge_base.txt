@@ -1,0 +1,57 @@
+# LlamaIndex Agent 知识库
+
+## 什么是 Agent
+
+Agent（智能代理）是一种能够自主决策和执行任务的 AI 系统。与传统的 RAG 系统不同，Agent 具有以下特点：
+
+1. **工具调用能力**：Agent 可以调用外部工具（如计算器、搜索引擎、API）来完成任务
+2. **多步推理**：Agent 可以将复杂任务分解为多个步骤，逐步执行
+3. **自主决策**：Agent 根据当前状态和目标，自主选择下一步行动
+4. **记忆能力**：Agent 可以记住之前的对话和操作结果
+
+## RAG vs Agent
+
+RAG（检索增强生成）和 Agent 是两种不同的 AI 应用模式：
+
+| 特性 | RAG | Agent |
+|------|-----|-------|
+| 核心能力 | 检索+生成 | 推理+行动 |
+| 数据来源 | 知识库 | 知识库+工具+API |
+| 执行方式 | 单次检索生成 | 多步推理执行 |
+| 适用场景 | 问答、搜索 | 复杂任务、自动化 |
+
+## LlamaIndex Agent 类型
+
+LlamaIndex 提供了多种 Agent 实现：
+
+1. **ReActAgent**：使用 ReAct（Reasoning + Acting）模式，交替进行推理和行动
+2. **FunctionCallingAgent**：基于函数调用的 Agent，适合支持函数调用的 LLM
+3. **OpenAIAgent**：专门为 OpenAI 模型优化的 Agent
+
+## 工具（Tool）
+
+工具是 Agent 可以调用的功能模块。LlamaIndex 提供了多种创建工具的方式：
+
+1. **FunctionTool**：将 Python 函数转换为工具
+2. **QueryEngineTool**：将查询引擎（如 RAG）封装为工具
+3. **自定义工具**：继承 BaseTool 类创建自定义工具
+
+## ReAct 模式
+
+ReAct 是一种让 Agent 交替进行推理（Reasoning）和行动（Acting）的模式：
+
+1. **Thought**：Agent 思考当前情况和下一步计划
+2. **Action**：Agent 选择并执行一个工具
+3. **Observation**：Agent 观察工具执行的结果
+4. 重复以上步骤，直到任务完成
+
+## 多 Agent 协作
+
+在复杂场景中，可以使用多个 Agent 协作完成任务：
+
+1. **研究 Agent**：负责信息收集和分析
+2. **写作 Agent**：负责内容创作
+3. **审核 Agent**：负责质量把控
+
+多 Agent 系统可以通过 AgentWorkflow 进行编排和管理。
+

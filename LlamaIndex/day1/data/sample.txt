@@ -1,0 +1,45 @@
+# LlamaIndex 简介
+
+## 什么是 LlamaIndex？
+
+LlamaIndex 是一个用于构建大语言模型（LLM）应用的数据框架。它提供了一套完整的工具，帮助开发者将私有数据与 LLM 进行连接。
+
+## 核心功能
+
+1. **数据加载**：支持从各种数据源加载数据，包括 PDF、网页、数据库、API 等。
+
+2. **索引构建**：将数据转换为向量索引，便于高效检索。
+
+3. **查询引擎**：提供自然语言查询接口，让 LLM 基于你的数据回答问题。
+
+4. **智能代理**：构建能够使用工具、自主决策的 AI Agent。
+
+## 应用场景
+
+- 企业知识库问答
+- 文档智能分析
+- 客服机器人
+- 研究助手
+
+## 技术优势
+
+- 开源免费
+- 支持多种 LLM（OpenAI、Ollama、HuggingFace 等）
+- 丰富的数据连接器
+- 活跃的社区支持
+
+## 快速开始
+
+安装 LlamaIndex：
+```
+pip install llama-index
+```
+
+最简示例只需要 5 行代码即可运行。
+
+## 联系方式
+
+- 官网：https://www.llamaindex.ai/
+- GitHub：https://github.com/run-llama/llama_index
+- 文档：https://docs.llamaindex.ai/
+

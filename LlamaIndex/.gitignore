@@ -1,0 +1,33 @@
+# 环境变量
+.env
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+
+# uv
+.python-version
+
+# 索引存储（每天目录下的 storage/）
+storage/
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# Jupyter
+.ipynb_checkpoints/
+
+# 测试
+.pytest_cache/
+.coverage
+
+# 大文件（可选择性排除）
+# *.pdf
+# data/*.json
+

@@ -1,0 +1,50 @@
+# 向量数据库介绍
+
+## 什么是向量数据库？
+
+向量数据库是专门用于存储和检索向量（高维数值数组）的数据库系统。
+它们针对相似度搜索进行了优化，能够快速找到与查询向量最相似的向量。
+
+## 常见的向量数据库
+
+### 开源方案
+
+1. **Chroma**
+   - 轻量级，易于上手
+   - 适合开发和原型验证
+   - 支持 Python 原生集成
+
+2. **Milvus**
+   - 高性能，可扩展
+   - 支持大规模数据集
+   - 企业级功能
+
+3. **Qdrant**
+   - Rust 编写，性能优秀
+   - 支持丰富的过滤条件
+   - 易于部署
+
+### 云服务方案
+
+1. **Pinecone**：全托管服务，开箱即用
+2. **Weaviate Cloud**：支持混合搜索
+3. **Zilliz Cloud**：基于 Milvus 的云服务
+
+## 相似度算法
+
+- **余弦相似度**：测量向量方向的相似性
+- **欧氏距离**：测量向量空间中的直线距离
+- **点积**：适合归一化的向量
+
+## 在 LlamaIndex 中使用
+
+LlamaIndex 默认使用内存向量存储，但可以轻松切换到其他向量数据库：
+
+```python
+import chromadb
+from llama_index.vector_stores.chroma import ChromaVectorStore
+
+chroma_client = chromadb.PersistentClient(path="./chroma_db")
+vector_store = ChromaVectorStore(chroma_collection=collection)
+```
+
